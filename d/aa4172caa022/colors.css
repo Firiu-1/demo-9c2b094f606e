@@ -1,0 +1,88 @@
+:root { --page:#111315; --paper:#202326; --ink:#f6f7f8; --muted:#c0c5ca; --line:#42474d; --blue:#ff8a24; --blue-deep:#ffae66; --dark:#090a0b; --light-blue:#2d3034; --surface:#181b1e; --card-alt:#272b30; --stroke:#4a5056; --action:#ff8a24; --on-action:#17100a; --input:#111315; --hero-title:#ffae66; --button-hover:#ffad59; --placeholder:#afb7be; --dim:#9da4ab; }
+:root { --date-scheme:dark; }
+
+/* Цветовая тема: только палитра, компоновка и содержание эталона сохранены. */
+body { background:var(--page); color:var(--ink); }
+:focus-visible { outline-color:var(--blue); }
+.header { border-color:var(--line); }
+.hero { background:var(--dark); }
+.hero h1 span { color:var(--hero-title); }
+.hero-content > p { color:#f5f7fa; }
+.button-main { background:var(--action); color:var(--on-action); }
+.button-main:hover { background:var(--button-hover); color:var(--on-action); }
+.hero-facts { background:var(--surface); color:var(--ink); }
+.hero-facts > * + * { border-color:var(--stroke); }
+.hero-facts a:hover { background:var(--card-alt); }
+.hero-rating .star { color:var(--blue); }
+.filter { color:var(--ink); border-color:var(--stroke); }
+.filter[aria-pressed="true"] { background:var(--action); border-color:var(--action); color:var(--on-action); }
+.filter:not([aria-pressed="true"]):hover { background:var(--card-alt); border-color:var(--blue); }
+.service-card, .service-card.card-lux, .service-card.card-vip { background:var(--paper); color:var(--ink); border-color:var(--stroke); }
+.service-card.card-lux, .service-card.card-vip, .extra-tires { background:var(--card-alt); }
+.service-card:hover { border-color:var(--blue); }
+.service-card.is-selected { border-color:var(--blue); box-shadow:inset 0 0 0 1px var(--blue); }
+.service-content p, .service-content details { color:var(--muted); }
+.service-content summary, .text-link { color:var(--blue-deep); text-decoration-color:var(--blue-deep); }
+.service-bottom, .selected-services li, .booking-total { border-color:var(--line); }
+.pick { color:var(--blue-deep); background:transparent; border-color:var(--stroke); }
+.pick:hover { background:var(--surface); }
+.pick[aria-pressed="true"], .pick[aria-pressed="true"]:hover { background:var(--action); border-color:var(--action); color:var(--on-action); }
+.booking, .contacts { background:var(--surface); border-color:var(--line); }
+.booking-card, .review-card { background:var(--paper); color:var(--ink); border-color:var(--stroke); }
+.empty-selection { color:var(--muted); background:var(--card-alt); }
+.booking-fields input { background:var(--input); color:var(--ink); border-color:var(--stroke); accent-color:var(--blue); }
+.booking-fields input::placeholder { color:var(--placeholder); }
+.booking-fields input[type="date"] { color-scheme:var(--date-scheme); }
+.booking-fields input[type="date"]::-webkit-calendar-picker-indicator { filter:none; }
+.booking-fields input:focus-visible { box-shadow:inset 0 0 0 2px var(--blue); }
+.booking-total output { color:var(--blue-deep); }
+.telegram-button, .telegram-button:not([aria-disabled="true"]):hover { background:var(--action); color:var(--on-action); }
+.telegram-button:not([aria-disabled="true"]):hover { background:var(--button-hover); }
+.telegram-button[aria-disabled="true"], .telegram-button[aria-disabled="true"]:hover { background:var(--card-alt); color:var(--muted); cursor:not-allowed; transform:none; }
+.remove-item, .contact-actions a { color:var(--blue-deep); border-color:var(--stroke); }
+.remove-item:hover, .contact-actions a:hover { background:var(--card-alt); }
+.review-card:hover { background:var(--card-alt); border-color:var(--blue); }
+.rating-card { background:var(--dark); color:#fff; }
+.rating-card:hover { background:var(--dark); }
+.rating-number span, .rating-card p { color:#e7edf3; }
+.stars { color:#ffc46a; }
+.footer { background:var(--dark); color:#fff; }
+.footer .wordmark span { color:var(--hero-title); }
+.footer-main p, .footer-contact span, .footer-bottom { color:var(--dim); }
+.footer-bottom { border-color:var(--stroke); }
+.footer-nav a:hover, .footer-contact a:hover { color:var(--hero-title); }
+
+/* Мобильная навигация */
+.menu-toggle { display: none; }
+@media (max-width: 830px) {
+  .js-menu-ready .header-inner { grid-template-columns: 1fr auto; position: relative; align-items: center; }
+  .js-menu-ready .menu-toggle { grid-column: 1; grid-row: 1; justify-self: start; width: 44px; height: 44px; padding: 11px 9px; display: flex; flex-direction: column; justify-content: center; gap: 5px; background: transparent; border: 0; color: var(--ink); }
+  .menu-toggle span { display: block; width: 25px; height: 2px; background: currentColor; border-radius: 2px; }
+  .js-menu-ready .header-brand { grid-column: 2; grid-row: 1; justify-self: end; }
+  .js-menu-ready .header-brand .wordmark, .js-menu-ready .header-phone { display: none; }
+  .js-menu-ready .navigation { display: none; grid-column: 1 / -1; grid-row: 2; flex-direction: column; align-items: stretch; gap: 0; }
+  .js-menu-ready .navigation.is-open { display: flex; }
+  .js-menu-ready .navigation a { padding: 12px 0; border-top: 1px solid var(--line); font-size: 16px; }
+}
+
+/* Меню перекрывает страницу и не меняет положение первого экрана. */
+.menu-phone { display: none; }
+@media (max-width: 830px) {
+  .js-menu-ready .header { position: relative; z-index: 20; }
+  .js-menu-ready .navigation { position: absolute; top: 100%; left: 0; right: 0; z-index: 21; background: var(--page); border: 1px solid var(--line); padding: 4px 18px 12px; box-shadow: 0 12px 24px #0005; }
+  .js-menu-ready .navigation .menu-phone { display: block; color: var(--blue-deep); }
+  .hero-content .button-main { width: 100%; }
+}
+@media (max-width: 830px) {
+  .js-menu-ready .navigation { left: 50%; right: auto; width: 100vw; transform: translateX(-50%); border: 0; text-align: center; }
+  .js-menu-ready .navigation a { border: 0; text-align: center; }
+}
+
+/* Google Fonts: Exo 2 для заголовков, Open Sans для текста. */
+:root { --display: "Exo 2", "Arial Narrow", Arial, sans-serif; --body: "Open Sans", Arial, sans-serif; }
+
+/* На узких экранах сумма переносится на отдельную строку. */
+@media (max-width: 540px) {
+  .booking-total { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .booking-total output { text-align: left; white-space: normal; overflow-wrap: anywhere; }
+}
